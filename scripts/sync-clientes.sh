@@ -56,8 +56,12 @@ git add data/ .github/
 git diff --cached --quiet && echo "  Nada novo para commitar." || git commit -m "sync: atualiza dados dos clientes $(date +'%Y-%m-%d %H:%M')"
 
 echo ""
-echo "📤 Publicando no GitHub (v4oxicore/v4)..."
-git push v4oxicore main && echo "  ✅ Push OK — GitHub Actions vai deployar automaticamente."
+echo "🚀 Fazendo deploy no Vercel..."
+vercel --prod --yes && echo "  ✅ Deploy OK"
 
 echo ""
-echo "✅ Pronto! Deploy em andamento via GitHub Actions."
+echo "📤 Publicando no GitHub (v4oxicore/v4)..."
+git push v4oxicore main && echo "  ✅ Push OK"
+
+echo ""
+echo "✅ Pronto!"
